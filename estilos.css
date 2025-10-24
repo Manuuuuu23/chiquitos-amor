@@ -1,0 +1,328 @@
+/* ================================================= */
+/* ESTILOS GENERALES Y NAVEGACIÓN SPA */
+/* ================================================= */
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: black; /* Fondo unificado */
+    margin: 0;
+    overflow: hidden;
+}
+
+.detalle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-in-out; 
+    background-color: black; 
+}
+
+.detalle.activo {
+    display: flex;
+}
+
+.nav-arrow {
+    position: absolute;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    padding: 20px;
+    z-index: 10;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.nav-arrow:hover {
+    opacity: 1;
+}
+
+.right-arrow {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.left-arrow {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/* ================================================= */
+/* DETALLE 1: CORAZÓN LATIENDO CON BRILLO (EXISTENTE) */
+/* ================================================= */
+
+.corazon {
+    height: 150px;
+    width: 150px;
+    background-color: red;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: latido 1s infinite ease-in-out; 
+    transform-origin: center;
+    z-index: 0; 
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); 
+}
+
+.corazon-texto {
+    position: absolute;
+    /* CORRECCIÓN: 'left' debe ser 50% para centrarlo horizontalmente */
+    top: 50%;
+    left: 50%; 
+    /* El translate(-50%, -50%) asegura la alineación perfecta */
+    transform: translate(-50%, -50%) rotate(45deg); 
+    color: white;
+    font-family: 'Arial', sans-serif;
+    font-size: 24px;
+    text-align: center;
+    /* Eliminamos 'white-space: nowrap' para permitir que el texto se ajuste si es necesario */
+    z-index: 2; 
+    animation: latido-texto 1s infinite ease-in-out;
+    padding: 5px;
+    box-sizing: border-box;
+    max-width: 100px;
+    line-height: 1.2;
+}
+
+.corazon::before, .corazon::after { 
+    content: '';
+    position: absolute;
+    height: 150px;
+    width: 150px;
+    background-color: red;
+    border-radius: 50%;
+    z-index: 1; 
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); 
+}
+
+.corazon::before {
+    top: -75px;
+    left: 0;
+}
+
+.corazon::after {
+    top: 0;
+    left: 75px;
+}
+
+@keyframes latido {
+    0% {
+        transform: rotate(-45deg) scale(1);
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); 
+    }
+    50% {
+        transform: rotate(-45deg) scale(1.15);
+        box-shadow: 0 0 30px rgba(255, 0, 0, 1), 0 0 50px rgba(255, 0, 0, 0.7);
+    }
+    100% {
+        transform: rotate(-45deg) scale(1);
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); 
+    }
+}
+
+@keyframes latido-texto {
+    0% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1);
+    }
+}
+
+
+/* ================================================= */
+/* DETALLE 2: TARJETA 3D QUE SE ABRE (NUEVO) */
+/* ================================================= */
+
+.valentines-day-card {
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+/* Usamos container-card para no chocar con posibles estilos de .container en la SPA */
+.container-card { 
+    background-color: #f9d8e7;
+    position: relative;
+    width: 250px;
+    height: 170px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg);
+    transition: transform 1s;
+}
+
+/* Estado de apertura al pasar el mouse */
+.valentines-day-card:hover .container-card {
+    transform: rotateX(20deg);
+}
+
+.envelope-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    transition: transform 1s;
+}
+
+/* Animación de elevación del sobre */
+.valentines-day-card:hover .envelope-wrapper {
+    transform: translateY(-80px);
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #b124b1;
+    border-radius: 8px;
+    z-index: 2;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Tapa superior del sobre */
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-top: 85px solid #f976a4;
+    border-right: 125px solid transparent;
+    border-left: 125px solid transparent;
+    z-index: 3;
+    transition: border-top 0.5s;
+    transform-origin: top;
+}
+
+.valentines-day-card:hover .envelope::before {
+    border-top: 0 solid transparent;
+}
+
+/* La tarjeta interior (carta) */
+.letter {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 240px;
+    height: 160px;
+    background-color: white;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s 1s;
+    overflow: hidden;
+}
+
+.valentines-day-card:hover .letter {
+    opacity: 1;
+}
+
+/* Corazón dentro de la carta (heart-card) */
+.heart-card { 
+    width: 40px;
+    height: 40px;
+    background: #ff69b4;
+    transform: rotate(-45deg);
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+}
+
+.heart-card::before,
+.heart-card::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #ff69b4;
+    border-radius: 50%;
+}
+
+.heart-card::before {
+    top: -20px;
+    left: 0;
+}
+
+.heart-card::after {
+    left: 20px;
+    top: 0;
+}
+
+
+.text {
+    font-family: 'Pacifico', cursive;
+    font-size: 20px;
+    color: #f57099;
+    text-align: center;
+    position: relative;
+    z-index: 2; 
+}
+
+/* Corazón flotante fuera del sobre (heart-card-flotante) */
+.heart-card-flotante {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    background: #f57099;
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 1;
+    opacity: 0;
+    animation: floatingHeart 2s ease-in-out infinite;
+    transition: opacity 0.5s;
+}
+
+.heart-card-flotante::before,
+.heart-card-flotante::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #f57099;
+    border-radius: 50%;
+}
+
+.heart-card-flotante::before {
+    top: -25px;
+    left: 0;
+}
+
+.heart-card-flotante::after {
+    left: 25px;
+    top: 0;
+}
+
+.valentines-day-card:hover .heart-card-flotante {
+    opacity: 1;
+}
+
+/* Animación de flotación */
+@keyframes floatingHeart {
+    0% { transform: translate(-50%, -50%) rotate(45deg) translateY(0); }
+    50% { transform: translate(-50%, -50%) rotate(45deg) translateY(-10px); }
+    100% { transform: translate(-50%, -50%) rotate(45deg) translateY(0); }
+}

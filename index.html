@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Nena Preciosa</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script> 
+</head>
+<body>
+
+    <section id="detalle-1" class="detalle activo">
+        <div class="corazon">
+            <span class="corazon-texto">Te amo hoy, mañana y siempre</span>
+        </div>
+
+        <button id="next-button" class="nav-arrow right-arrow">&rarr;</button>
+    </section>
+    
+    <section id="detalle-2" class="detalle">
+        <div class="valentines-day-card">
+            <div class="container-card"> <div class="envelope-wrapper">
+                    <div class="envelope">
+                        <div class="letter">
+                            <div class="text">
+                                <strong>
+                                    Felices<br>2 meses juntos
+                                </strong>
+                            </div>
+                            <div class="heart-card"></div> 
+                        </div>
+                    </div>
+                    <div class="heart-card-flotante"></div> 
+                </div>
+            </div>
+        </div>
+
+        <button class="nav-arrow left-arrow" onclick="previousDetalle()">&larr;</button>
+        <button class="nav-arrow right-arrow" onclick="nextDetalle()">&rarr;</button>
+    </section>
+
+    </body>
+</html>
